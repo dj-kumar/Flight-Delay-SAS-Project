@@ -1,0 +1,379 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* BAN130 Final Project - Group 6
+5          	Arunadevi Krishnan
+6          	Dhananjay Kumar
+7          	Manish Kumar
+8          	Pratik Harshad Gherwada	*/
+9
+10         /* importing the flight delay file: a 99-row sample of FlightDelaysMain.xlsx, inline (dates as SAS dates) */
+11         data flight;
+12         input CRS_DEP_TIME CARRIER $ DEP_TIME DEST $ DISTANCE FL_DATE FL_NUM ORIGIN $ Weather DAY_WEEK DAY_OF_MONTH TAIL_NUM $ Flight_status $;
+13         format FL_DATE date9.;
+14         datalines;
+114        ;
+115        run;
+NOTE: DATA WORK.FLIGHT
+
+NOTE: Processing inline DATALINES (99 lines)
+
+NOTE: The data set WORK.FLIGHT has 99 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116
+117        title 'First 100 observation of FlightsDelays dataset';
+118        proc print data=flight(obs=100);
+119        run;
+NOTE: PROC PRINT data=WORK.FLIGHT
+
+NOTE: PROC PRINT completed: 99 observations printed, 13 variables
+
+NOTE: There were 99 observations read from the data set WORK.FLIGHT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+120
+121        title 'Identifying the missing values using mean proc';
+122        proc means data=flight nmiss n;
+123        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+124
+125        *Fixing the time variable dep_time crs_dep_time;
+126        data flight_new;
+127        set flight;
+128        departure_time = input(put(dep_time,z4.),hhmmss4.) ;
+129        format departure_time time5. ;
+130        crs_departure_time = input(put(crs_dep_time,z4.),hhmmss4.) ;
+131        format crs_departure_time time5.;
+132        drop dep_time crs_dep_time;
+133        rename departure_time=dep_time;
+134        rename crs_departure_time=crs_dep_time;
+135        run;
+NOTE: DATA WORK.FLIGHT_NEW
+
+
+NOTE: There were 99 observations read from the data set WORK.FLIGHT.
+NOTE: The data set WORK.FLIGHT_NEW has 99 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+136
+137
+138        *Section A;
+139
+140        *Step 1;
+141        proc format;
+142        	value missingcount
+143         .='missing' other='notmissing';
+144        	value $Missingchar ' '='Missing' other='NonMissing';
+145        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT missingcount defined (2 ranges).
+NOTE: FORMAT $Missingchar defined (2 ranges).
+146
+147        proc freq data=flight_new;
+148        	table CRS_DEP_TIME DEP_TIME DISTANCE FL_DATE FL_NUM carrier dest flight_status
+149        		origin tail_num Weather DAY_WEEK DAY_OF_MONTH /missing;
+150        	format CRS_DEP_TIME missingcount.  DEP_TIME missingcount.  DISTANCE
+151        		missingcount. FL_DATE missingcount. FL_NUM missingcount. Weather
+152        		missingcount. DAY_WEEK missingcount. DAY_OF_MONTH
+153        		missingcount. carrier $missingchar. dest $missingchar.
+154        		flight_status $missingchar. origin $missingchar. tail_num $missingchar.;
+155        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+156
+157        data flight_new2;
+158        	set flight_new;
+159        	if missing(crs_dep_time) or missing(dep_time) or missing(distance) or
+160        		missing(fl_date) or missing(fl_num) or missing(carrier) or missing(dest) or
+161        		missing(dest) or missing(flight_status) or missing(origin) or
+162        		missing(tail_num) then
+163        			delete;
+164        run;
+NOTE: DATA WORK.FLIGHT_NEW2
+
+
+NOTE: There were 99 observations read from the data set WORK.FLIGHT_NEW.
+NOTE: The data set WORK.FLIGHT_NEW2 has 96 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+165
+166        title 'Checking missing values after handling';
+167        proc means data=flight_new2 nmiss n;
+168        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+169
+170        *Step 2;
+171
+172        data flightdelays replace;
+173        set flight_new2;
+174        	where Origin="DCA";
+175        	if Flight_status="delayed" then
+176        		DelayedFlight=1;
+177        	else if Flight_status="ontime" then
+178        		DelayedFlight=0;
+179        	if Flight_status="delayed" then
+180        	delay_time_minutes=(dep_time-crs_dep_time)/60;
+181        	else delay_time_minutes=0;
+182        run;
+NOTE: DATA WORK.FLIGHTDELAYS WORK.REPLACE
+
+NOTE: Multi-output DATA step splits stream into: flightdelays replace
+
+NOTE: There were 59 observations read from the data set WORK.FLIGHT_NEW2.
+      WHERE Origin='DCA';
+NOTE: The data set WORK.FLIGHTDELAYS has 59 observations and 15 variables.
+NOTE: The data set WORK.REPLACE has 59 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+183
+184        *Step 3;
+185        data flight_delay replace;
+186        set flightdelays;
+187        where fl_date<01/09/2004;
+188        where flight_status="delayed";
+189        run;
+NOTE: WHERE clause has been replaced.
+NOTE: DATA WORK.FLIGHT_DELAY WORK.REPLACE
+
+NOTE: Multi-output DATA step splits stream into: flight_delay replace
+
+NOTE: There were 21 observations read from the data set WORK.FLIGHTDELAYS.
+      WHERE flight_status='delayed';
+NOTE: The data set WORK.FLIGHT_DELAY has 21 observations and 15 variables.
+NOTE: The data set WORK.REPLACE has 21 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+190
+191        proc sql;
+192        create table delayed_avg as
+193        select avg(delay_time_minutes) as delayed_avg_minutes, dest from flight_delay group by dest;
+194        run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.DELAYED_AVG created, with 3 rows and 2 columns.
+NOTE: PROC SQL statement used.
+195
+196        proc sgplot data=delayed_avg;
+197          yaxis label="delayed_avg_minutes" max=60;
+198          vbar dest / response=delayed_avg_minutes;
+199          run;
+NOTE: PROC SGPLOT data=WORK.DELAYED_AVG
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+200
+201        *Step 4;
+202        proc sql;
+203        create table flight_count as
+204        select count(distinct fl_num) as flight_count, carrier, fl_date
+205         from flightdelays  group by carrier,fl_date;
+206
+207        create table mean_flights as
+208        select round(avg(flight_count)) as mean_flights, carrier from flight_count group by carrier;
+209        run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.FLIGHT_COUNT created, with 53 rows and 3 columns.
+NOTE: Table WORK.MEAN_FLIGHTS created, with 6 rows and 2 columns.
+NOTE: PROC SQL statement used.
+210
+211        title "Flights per day for Carrier RU";
+212        proc sgplot data=flight_count ;
+213        where carrier="RU";
+214           scatter y=flight_count x=fl_date ;
+215        run;
+NOTE: PROC SGPLOT data=WORK.FLIGHT_COUNT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+216
+217        title "Average flights per day by Carrier";
+218        proc sgplot data=mean_flights ;
+219          yaxis label="mean_flights" max=25;
+220          vbar carrier  / response=mean_flights;
+221          run;
+NOTE: PROC SGPLOT data=WORK.MEAN_FLIGHTS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+222
+223        *Step 5;
+224        proc univariate data=flightdelays;
+225        var distance delay_time_minutes;
+226        histogram ;
+227        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_distance.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_delay_time_minutes.svg
+228
+229        *Step 6;
+230        ods noproctitle;
+231        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+232
+233        title "Flight status by Origin";
+234        proc means data=flight_new2 nonobs chartype n vardef=df;
+235        	var FL_NUM;
+236        	class ORIGIN Flight_status;
+237        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+238
+239        title "Flight Status for different carrier";
+240        proc means data=flight_new2 nonobs chartype  n vardef=df;
+241        	var FL_NUM;
+242        	class Flight_status CARRIER;
+243        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+244
+245        title "Destination and distance affecting flight status ";
+246        proc means data=flight_new2 nonobs chartype n vardef=df;
+247        	var FL_NUM;
+248        	class Flight_status DEST DISTANCE;
+249        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+250
+251        title "Weather affecting flight status";
+252        proc means data=flight_new2 nonobs chartype n vardef=df;
+253        	var FL_NUM;
+254        	class Flight_status Weather ORIGIN;
+255        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+256
+257        *Section B;
+258
+259        *step-1;
+260        data FlightDelaysTrainingData replace;
+261        set flightdelays (drop= DAY_WEEK DAY_OF_MONTH TAIL_NUM flight_status );
+262        run;
+NOTE: DATA WORK.FLIGHTDELAYSTRAININGDATA WORK.REPLACE
+
+NOTE: Multi-output DATA step splits stream into: FlightDelaysTrainingData replace
+
+NOTE: There were 59 observations read from the data set WORK.FLIGHTDELAYS.
+NOTE: The data set WORK.FLIGHTDELAYSTRAININGDATA has 59 observations and 11 variables.
+NOTE: The data set WORK.REPLACE has 59 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+263
+264        proc export data=FlightDelaysTrainingData
+265        outfile="FlightDelaysTrainingData.csv" dbms=csv;
+266        run;
+NOTE: PROC EXPORT data=WORK.FLIGHTDELAYSTRAININGDATA outfile=FlightDelaysTrainingData.csv
+
+59 records created in FlightDelaysTrainingData.csv from WORK.FLIGHTDELAYSTRAININGDATA.
+NOTE: "FlightDelaysTrainingData.csv" file was successfully created.
+267
+268        title 'Contents on the data reduction data set - FlightDelaysTrainingData';
+269        proc contents data= FlightDelaysTrainingData varnum;
+270        run;
+NOTE: PROC CONTENTS data=WORK.FLIGHTDELAYSTRAININGDATA
+
+271
+272        *Step 2;
+273
+274        data FlightDelaysTrainingData;
+275        set FlightDelaysTrainingData;
+276        if carrier="CO" then carrier_num=1;
+277        else if carrier='DH' then carrier_num=2;
+278        else if carrier='DL' then carrier_num=3;
+279        else if carrier='MQ' then carrier_num=4;
+280        else if carrier='OH' then carrier_num=5;
+281        else if carrier='RU' then carrier_num=6;
+282        else if carrier='US' then carrier_num=7;
+283        else if carrier='UA' then carrier_num=9;
+284        if origin="BWI" then origin_num=1;
+285        else if origin="DCA" then origin_num=2;
+286        else if origin="IAD" then origin_num=3;
+287        if dest="EWR" then dest_num=1;
+288        else if dest="JFK" then dest_num=2;
+289        else if dest="LGA" then dest_num=3;
+290        drop carrier origin dest;
+291        rename origin_num=origin;
+292        rename carrier_num=carrier;
+293        rename dest_num=dest;
+294        run;
+NOTE: DATA WORK.FLIGHTDELAYSTRAININGDATA
+
+
+NOTE: There were 59 observations read from the data set WORK.FLIGHTDELAYSTRAININGDATA.
+NOTE: The data set WORK.FLIGHTDELAYSTRAININGDATA has 59 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+295
+296        title 'Data after conversion';
+297        proc print data=FlightDelaysTrainingData (obs=5);
+298        run;
+NOTE: PROC PRINT data=WORK.FLIGHTDELAYSTRAININGDATA
+
+NOTE: PROC PRINT completed: 5 observations printed, 11 variables
+
+NOTE: There were 5 observations read from the data set WORK.FLIGHTDELAYSTRAININGDATA.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+299
+300        *Creating a reference tables for data conversion;
+301        proc sql;
+302        create table referencetable
+303         (carrier_no num,carrier char(20),
+304         origin_no num, origin char(20),
+305         dest_no num, dest char(20));
+306        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.REFERENCETABLE created with 6 columns.
+NOTE: PROC SQL statement used.
+307
+308        Proc sql;
+309        Insert into referencetable values(1, 'CO',1,'BWI',1,'EWR');
+310        Insert into referencetable values(2, 'DH',2,'DCA',2,'JFK');
+311        Insert into referencetable values(3, 'DL',3,'IAD',3,'LGA');
+312        Insert into referencetable (carrier_no,carrier)values (4, 'MQ');
+313        Insert into referencetable (carrier_no,carrier) values(5, 'OH');
+314        Insert into referencetable (carrier_no,carrier) values(6, 'RU');
+315        Insert into referencetable (carrier_no,carrier) values(7, 'US');
+316        Insert into referencetable (carrier_no,carrier) values(8, 'UA');
+317
+318        title 'Data after conversion reference table';
+319        proc sql;
+NOTE: PROC SQL 
+
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: 1 row(s) inserted into referencetable.
+NOTE: PROC SQL statement used.
+320        select origin_no,origin from referencetable
+321        where origin_no=2;
+322
+323        *Step-3;
+324        title "Fitting a Prediction Model for Flight Delay";
+325        *Removed dest, origin and distance field as they did not add value to the model,
+326        removing those variables increased the R-squared value by approx 15%;
+327        proc pls data=FlightDelaysTrainingData plots=all;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+328                    model delayedflight=weather|carrier;
+329        run;
+NOTE: PROC PLS data=WORK.FLIGHTDELAYSTRAININGDATA
+
+NOTE: PROC PLS completed.

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-02T09:42:09.119507Z",
+  "_captured_run_id": "r_34c24f685e98408f9641fe46cd48744f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC PLS completed.",
+    "NOTE: The data set WORK.FLIGHTDELAYSTRAININGDATA has",
+    "NOTE: Table WORK.REFERENCETABLE created with 6 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
