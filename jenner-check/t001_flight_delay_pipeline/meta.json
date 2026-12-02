@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_flight_delay_pipeline",
+  "source_file": "BAN130 Project Code Group_6.sas",
+  "source_blob_sha": "c02d17cb666bd1461fc2e0d29e7db93316cb46d6",
+  "source_commit": "827dff095ef998dc5f4c9e3d2c02bae11ca237ff",
+  "notes": "Whole group-6 flight delay script. PROC IMPORT of the xlsx replaced by an inline 99-row sample of FlightDelaysMain.xlsx; PROC EXPORT path made relative; all analysis steps unchanged."
+}

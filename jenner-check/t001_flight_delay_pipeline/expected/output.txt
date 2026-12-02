@@ -1,0 +1,535 @@
+                                     First 100 observation of FlightsDelays dataset                                    1
+                                                                                 09:42 Wednesday, December 2, 2026
+
+       CRS_                                                                                    DAY_
+       DEP_             DEP_                                  FL_                      DAY_    OF_    TAIL_    Flight_
+ Obs   TIME   CARRIER   TIME   DEST   DISTANCE     FL_DATE    NUM   ORIGIN   Weather   WEEK   MONTH   NUM      status
+
+   1   1455     OH      1455   JFK       184             .   5935    BWI        0        4       1    N940CA   ontime
+   2   1455     DL      1458             213     01JAN2004    746    DCA        0        4       1    N918DE   ontime
+   3    850     UA       841   LGA       229     01JAN2004    846    IAD        0        4       1    N513UA   ontime
+   4    900     US       858   LGA       214     01JAN2004   2164    DCA        0        4       1    N709UW   ontime
+   5   1455     OH      1455             184     02JAN2004      .    BWI        0        5       2    N995CA   ontime
+   6   1245     DH      1249   LGA       229     02JAN2004   7208    IAD        0        5       2    N688BR   ontime
+   7   1500     MQ      1456   LGA       214     02JAN2004   4968    DCA        0        5       2    N708MQ   ontime
+   8    850     UA       850   LGA       229     02JAN2004    846    IAD        0        5       2    N556UA   ontime
+   9   1900     RU      1856   EWR       213     02JAN2004   2385    IAD        0        5       2    N11107   ontime
+  10   1455     DL      1505   JFK       213     03JAN2004    746    DCA        0        6       3    N997DL   delayed
+  11   1830     DL      1829   LGA       214     03JAN2004   1764    DCA        0        6       3    N242DL   ontime
+  12   1530     MQ      1600   JFK       213     03JAN2004   4752    DCA        0        6       3    N734MQ   delayed
+  13    850     UA       849   LGA       229     03JAN2004    846    IAD        0        6       3    N567UA   ontime
+  14   1400     RU      1356   EWR       199     03JAN2004   2216    DCA        0        6       3    N17513   ontime
+  15   1455     OH      1605   JFK       184     04JAN2004   5935    BWI        0        7       4    N973CA   delayed
+  16   1430     DL      1432   LGA       214     04JAN2004   1756    DCA        0        7       4    N221DL   ontime
+  17   1530     MQ      1534   JFK       213     04JAN2004   4752    DCA        0        7       4    N712MQ   delayed
+  18   1830     MQ      1858   JFK       213     04JAN2004   4784    DCA        0        7       4    N727MQ   delayed
+  19   1500     MQ      1458   LGA       214     04JAN2004   4968    DCA        0        7       4    N727MQ   delayed
+  20   1900     MQ      1936   LGA       214     04JAN2004   4976    DCA        0        7       4    N719MQ   delayed
+  21    850     UA       849   LGA       229     04JAN2004    846    IAD        0        7       4    N559UA   ontime
+  22   1455     RU      1615   EWR       169     04JAN2004   2403    BWI        0        7       4    N14943   delayed
+  23   1630     CO      1833   EWR       199     04JAN2004    810    DCA        0        7       4    N16649   delayed
+  24   1730     RU      1952   EWR       199     04JAN2004   2097    DCA        0        7       4    N12136   delayed
+  25   1400     RU      1356   EWR       199     04JAN2004   2216    DCA        0        7       4    N16987   delayed
+  26   1900     RU      2120   EWR       199     04JAN2004   2336    DCA        0        7       4    N12569   delayed
+  27   1640     DH      1638   JFK       213     05JAN2004   6155    DCA        0        1       5    N424FJ   delayed
+  28   1240     DH      1312   JFK       228     05JAN2004   7806    IAD        0        1       5    N305UE   delayed
+  29   1930     DL      1955   LGA       214     05JAN2004   1766    DCA        0        1       5    N241DL   delayed
+  30   1100     MQ      1103   LGA       214     05JAN2004   4960    DCA        0        1       5    N706MQ   ontime
+  31    850     UA       848   LGA       229     05JAN2004    846    IAD        0        1       5    N516UA   ontime
+  32    759     CO       757   EWR       199     05JAN2004    806    DCA        0        1       5    N14654   ontime
+  33   1455     DH      1453   JFK       228     06JAN2004   7808    IAD        0        2       6    N315UE   ontime
+  34    800     MQ       817   LGA       214     06JAN2004   4954    DCA        0        2       6    N614MQ   ontime
+  35    850     UA       850   LGA       229     06JAN2004    846    IAD        0        2       6    N501UA   ontime
+  36   1455     RU      1451   EWR       169     06JAN2004   2403    BWI        0        2       6    N29917   ontime
+  37   1640     DH      1639   JFK       213     07JAN2004   6155    DCA        0        3       7    N408FJ   ontime
+  38   1930     DL      1927   LGA       214     07JAN2004   1766    DCA        0        3       7    N224DA   ontime
+  39   1700     US      1656   LGA       214     07JAN2004   2180    DCA        0        3       7    N744UW   ontime
+  40    645     RU       641   EWR       199     07JAN2004   2761    DCA        0        3       7    N16147   ontime
+  41   1230     DL      1231   LGA       214     08JAN2004   1752    DCA        0        4       8    N242DL   ontime
+  42   1000     US       958   LGA       214     08JAN2004   2166    DCA        0        4       8    N719UW   ontime
+  43   1500     RU      1452   EWR       213     08JAN2004   2156    IAD        0        4       8    N13132   ontime
+  44   1455     DL      1506   JFK       213     09JAN2004    746    DCA        0        5       9    N951DL   ontime
+  45   1700     MQ      1658   LGA       214     09JAN2004   4972    DCA        0        5       9    N707MQ   ontime
+  46    840     DH       840   EWR       213     09JAN2004   7299    IAD        0        5       9    N698BR   ontime
+  47   2120     DH      2126   JFK       228     10JAN2004   7814    IAD        0        6      10    N642BR   ontime
+  48    700     RU       657   EWR       169     10JAN2004   2703    BWI        0        6      10    N10575   ontime
+  49   2120     DH      2155   JFK       228     11JAN2004   7814    IAD        0        7      11    N674BR   delayed
+  50   1100     US      1057   LGA       214     11JAN2004   2168    DCA        0        7      11    N722UW   ontime
+  51   1730     RU      1723   EWR       199     11JAN2004   2097    DCA        0        7      11    N16976   ontime
+  52   1230     DL      1230   LGA       214     12JAN2004   1752    DCA        0        1      12    N241DL   ontime
+  53   1000     US       955   LGA       214     12JAN2004   2166    DCA        0        1      12    N724UW   ontime
+  54   1359     RU      1348   EWR       199     12JAN2004   2216    DCA        0        1      12    N12540   ontime
+  55    630     DL       629   LGA       214     13JAN2004   1740    DCA        0        2      13    N223DZ   ontime
+  56   1700     MQ      1811   LGA       214     13JAN2004   4972    DCA        0        2      13    N727MQ   delayed
+  57   1300     CO      1258   EWR       199     13JAN2004    808    DCA        0        2      13    N16646   ontime
+  58   1240     DH      1243   JFK       228     14JAN2004   7806    IAD        0        3      14    N330UE   ontime
+  59    800     MQ       757   LGA       214     14JAN2004   4954    DCA        0        3      14    N734MQ   ontime
+  60   1455     RU      1449   EWR       169     14JAN2004   2403    BWI        0        3      14    N14570   ontime
+  61   1245     DH      1310   LGA       229     15JAN2004   7208    IAD        0        4      15    N683BR   ontime
+  62    800     MQ       800   LGA       214     15JAN2004   4954    DCA        0        4      15    N738MQ   delayed
+  63   1300     CO      1256   EWR       199     15JAN2004    808    DCA        0        4      15    N17614   ontime
+  64   2120     DH      2127   JFK       228     16JAN2004   7814    IAD        0        5      16    N624BR   ontime
+  65   1600     MQ      1705   LGA       214     16JAN2004   4970    DCA        0        5      16    N704MQ   delayed
+  66    735     CO       729   EWR       199     16JAN2004    806    DCA        0        5      16    N16648   ontime
+  67   2120     DH      2136   JFK       228     17JAN2004   7814    IAD        0        6      17    N706BR   delayed
+  68    700     RU       658   EWR       169     17JAN2004   2703    BWI        0        6      17    N14991   ontime
+  69   1610     DH      1706   JFK       228     18JAN2004   7816    IAD        0        7      18    N332UE   delayed
+  70   1900     US      1855   LGA       214     18JAN2004   2184    DCA        0        7      18    N755UW   ontime
+  71   1240     DH      1237   JFK       228     19JAN2004   7806    IAD        0        1      19    N691BR   ontime
+  72   1500     MQ      1534   LGA       214     19JAN2004   4968    DCA        0        1      19    N723MQ   delayed
+  73   1300     CO      1253   EWR       199     19JAN2004    808    DCA        0        1      19    N14639   ontime
+  74    640     DH       635   LGA       229     20JAN2004   7790    IAD        0        2      20    N698BR   ontime
+  75    600     MQ       548   JFK       213     20JAN2004   4760    DCA        0        2      20    N721MQ   ontime
+  76   2000     US      1957   LGA       214     20JAN2004   2186    DCA        0        2      20    N744UW   ontime
+  77    700     RU       708   EWR       213     20JAN2004   2855    IAD        0        2      20    N28518   delayed
+  78   1630     DL      1632   LGA       214     21JAN2004   1760    DCA        0        3      21    N3734B   delayed
+  79   1300     US      1255   LGA       214     21JAN2004   2172    DCA        0        3      21    N766UW   ontime
+  80   1630     RU      1648   EWR       199     21JAN2004   2181    DCA        0        3      21    N36915   delayed
+  81    830     DL       831   LGA       214     22JAN2004   1744    DCA        0        4      22    N231DN   ontime
+  82    850     UA       847   LGA       229     22JAN2004    846    IAD        0        4      22    N558UA   ontime
+  83   1710     DH      1706   EWR       213     22JAN2004   7302    IAD        0        4      22    N627BR   ontime
+  84   1645     DH      1642   JFK       228     23JAN2004   7810    IAD        0        5      23    N321UE   ontime
+  85   1300     MQ      1253   LGA       214     23JAN2004   4964    DCA        0        5      23    N701MQ   delayed
+  86    735     CO       728   EWR       199     23JAN2004    806    DCA        0        5      23    N15659   ontime
+  87   1645     DH      1644   JFK       228     24JAN2004   7810    IAD        0        6      24    N313UE   ontime
+  88   1455     RU      1453   EWR       169     24JAN2004   2229    BWI        0        6      24    N14945   ontime
+  89   1645     DH      1641   JFK       228     25JAN2004   7810    IAD        0        7      25    N332UE   ontime
+  90   1000     US       954   LGA       214     25JAN2004   2166    DCA        0        7      25    N767UW   ontime
+  91    845     RU       840   EWR       213     25JAN2004   2254    IAD        0        7      25    N13936   ontime
+  92   1330     DL      1328   LGA       214     26JAN2004   1754    DCA        0        1      26    N231DN   ontime
+  93   2100     US      2118   LGA       214     26JAN2004   2188    DCA        0        1      26    N760UW   delayed
+  94    840     DH       837   JFK       228     27JAN2004   7800    IAD        0        2      27    N670BR   delayed
+  95   1000     US       956   LGA       214     27JAN2004   2166    DCA        0        2      27    N724UW   ontime
+  96   1040     DH      1038   LGA       229     28JAN2004   7792    IAD        0        3      28    N329UE   ontime
+  97    630     US       628   LGA       214     28JAN2004   1479    DCA        0        3      28    N758UW   ontime
+  98   1359     RU      1355   EWR       199     28JAN2004   2216    DCA        0        3      28    N13914   ontime
+  99    830     DL       834   LGA       214     29JAN2004   1744    DCA        0        4      29    N225DL   delayed
+
+                                     Identifying the missing values using mean proc                                    2
+                                                                                 09:42 Wednesday, December 2, 2026
+
+                                                  The MEANS Procedure
+
+                                              Variable        N Miss     N
+                                              ----------------------------
+                                              CRS_DEP_TIME         0    99
+                                              DEP_TIME             0    99
+                                              DISTANCE             0    99
+                                              FL_DATE              1    98
+                                              FL_NUM               1    98
+                                              Weather              0    99
+                                              DAY_WEEK             0    99
+                                              DAY_OF_MONTH         0    99
+                                              ----------------------------
+
+                                     Identifying the missing values using mean proc                                    3
+                                                                                 09:42 Wednesday, December 2, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           crs_dep_time    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           notmissing            99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            dep_time      Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            notmissing          99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            DISTANCE      Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            notmissing          99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            FL_DATE       Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            missing              1        1.01             1         1.01
+                            notmissing          98       98.99            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            FL_NUM        Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            missing              1        1.01             1         1.01
+                            notmissing          98       98.99            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            CARRIER       Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            NonMissing          99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            DEST          Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            Missing              2        2.02             2         2.02
+                            NonMissing          97       97.98            99       100.00
+
+                                                                     Cumulative    Cumulative
+                           Flight_status    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           NonMissing             99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            ORIGIN        Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            NonMissing          99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            TAIL_NUM      Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            NonMissing          99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            Weather       Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            notmissing          99      100.00            99       100.00
+
+                                                                   Cumulative    Cumulative
+                            DAY_WEEK      Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            notmissing          99      100.00            99       100.00
+
+                                                                    Cumulative    Cumulative
+                           DAY_OF_MONTH    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           notmissing            99      100.00            99       100.00
+                                         Checking missing values after handling                                        4
+                                                                                 09:42 Wednesday, December 2, 2026
+
+                                                  The MEANS Procedure
+
+                                              Variable        N Miss     N
+                                              ----------------------------
+                                              DISTANCE             0    96
+                                              FL_DATE              0    96
+                                              FL_NUM               0    96
+                                              Weather              0    96
+                                              DAY_WEEK             0    96
+                                              DAY_OF_MONTH         0    96
+                                              dep_time             0    96
+                                              crs_dep_time         0    96
+                                              ----------------------------
+
+                                           Average flights per day by Carrier    09:42 Wednesday, December 2, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  DISTANCE
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean                209.79661    Sum Observations         12378
+                            Std Deviation      6.65084817    Variance            44.2337814
+                            Skewness           -1.0478833    Kurtosis            -0.9220622
+                            Uncorrected SS        2599428    Corrected SS        2565.55932
+                            Coeff Variation    3.17014091    Std Error Mean      0.86586668
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     209.7966     Std Deviation            6.65085
+                                 Median   214.0000     Variance                44.23378
+                                 Mode     214.0000     Range                   15.00000
+                                                       Interquartile Range     15.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  242.2967    Pr > |t|    <.0001
+                                    Sign           M      29.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       885    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         214
+                                                99%              214
+                                                95%              214
+                                                90%              214
+                                                75% Q3           214
+                                                50% Median       214
+                                                25% Q1           199
+                                                10%              199
+                                                5%               199
+                                                1%               199
+                                                0% Min           199
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                              199        58       214        54
+                                              199        52       214        55
+                                              199        49       214        56
+                                              199        44       214        57
+                                              199        41       214        59
+
+
+                                                The UNIVARIATE Procedure
+                                             Variable:  delay_time_minutes
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean               12.4576271    Sum Observations           735
+                            Std Deviation      32.3292981    Variance            1045.18352
+                            Skewness           3.10764078    Kurtosis            9.38633784
+                            Uncorrected SS          69777    Corrected SS        60620.6441
+                            Coeff Variation    259.514094    Std Error Mean      4.20891612
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     12.45763     Std Deviation           32.32930
+                                 Median    0.00000     Variance                    1045
+                                 Mode      0.00000     Range                  149.00000
+                                                       Interquartile Range      4.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  2.959818    Pr > |t|    0.0045
+                                    Sign           M         6    Pr >= |M|   0.0118
+                                    Signed Rank    S        89    Pr >= |S|   0.0003
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         142
+                                                99%              142
+                                                95%              123
+                                                90%               36
+                                                75% Q3             4
+                                                50% Median         0
+                                                25% Q1             0
+                                                10%                0
+                                                5%                -2
+                                                1%                -7
+                                                0% Min            -7
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               -7        51        65        40
+                                               -4        14        71        35
+                                               -2        16       123        12
+                                               -2        10       140        15
+                                                0        58       142        13
+
+                                                Flight status by Origin          09:42 Wednesday, December 2, 2026     6
+
+                                              Analysis Variable : FL_NUM
+
+                                            ORIGIN      Flight_status     N
+                                            -------------------------------
+                                            BWI         delayed           2
+
+                                                        ontime            5
+
+                                            DCA         delayed          21
+
+                                                        ontime           38
+
+                                            IAD         delayed           6
+
+                                                        ontime           24
+                                            -------------------------------
+
+                                          Flight Status for different carrier    09:42 Wednesday, December 2, 2026     7
+
+                                              Analysis Variable : FL_NUM
+
+                                            Flight_status    CARRIER      N
+                                            -------------------------------
+                                            delayed          CO           1
+
+                                                             DH           6
+
+                                                             DL           4
+
+                                                             MQ          10
+
+                                                             OH           1
+
+                                                             RU           6
+
+                                                             US           1
+
+                                            ontime           CO           6
+
+                                                             DH          15
+
+                                                             DL           9
+
+                                                             MQ           6
+
+                                                             RU          13
+
+                                                             UA           7
+
+                                                             US          11
+                                            -------------------------------
+
+                                   Destination and distance affecting flight status                                    8
+                                                                                 09:42 Wednesday, December 2, 2026
+
+                                              Analysis Variable : FL_NUM
+
+                                    Flight_status    DEST            DISTANCE     N
+                                    -----------------------------------------------
+                                    delayed          EWR                  169     1
+
+                                                                          199     5
+
+                                                                          213     1
+
+                                                     JFK                  184     1
+
+                                                                          213     5
+
+                                                                          228     5
+
+                                                     LGA                  214    11
+
+                                    ontime           EWR                  169     5
+
+                                                                          199    11
+
+                                                                          213     5
+
+                                                     JFK                  213     3
+
+                                                                          228     8
+
+                                                     LGA                  214    24
+
+                                                                          229    11
+                                    -----------------------------------------------
+
+                                            Weather affecting flight status      09:42 Wednesday, December 2, 2026     9
+
+                                              Analysis Variable : FL_NUM
+
+                                    Flight_status         Weather    ORIGIN       N
+                                    -----------------------------------------------
+                                    delayed                     0    BWI          2
+
+                                                                     DCA         21
+
+                                                                     IAD          6
+
+                                    ontime                      0    BWI          5
+
+                                                                     DCA         38
+
+                                                                     IAD         24
+                                    -----------------------------------------------
+
+                           Contents on the data reduction data set - FlightDelaysTrainingData                         10
+                                                                                 09:42 Wednesday, December 2, 2026
+
+                     Data Set Name        WORK.FLIGHTDELAYSTRAININGDATA    Observations          59
+                     Member Type          DATA                             Variables             11
+                     Engine               PARQUET                          Indexes               0
+                     Created              12/02/2026 09:42:00              Deleted Observations  0
+                     Last Modified        12/02/2026 09:42:00              Compressed            NO
+                     Protection                                            Sorted                NO
+                     Data Set Type
+                     Label
+                     Encoding             utf-8  Unicode (UTF-8)
+
+
+                                                     Engine/Host Dependent Information
+
+Filename           /tmp/work/r_34c24f685e98408f9641fe46cd48744f/work/469db859-b216-4c52-a01e-05571b1296a6/flightdelaystrainingdata.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       10645706
+Access Permission  rw-r--r--
+File Size (bytes)  8809
+
+
+                                              Variables in Creation Order
+
+                                    #    Variable              Type    Len    Format
+
+                                    1    CARRIER               Char      8
+                                    2    DEST                  Char      8
+                                    3    DISTANCE              Num       8
+                                    4    FL_DATE               Num       8    DATE9.
+                                    5    FL_NUM                Num       8
+                                    6    ORIGIN                Char      8
+                                    7    Weather               Num       8
+                                    8    dep_time              Num       8    TIME5.
+                                    9    crs_dep_time          Num       8    TIME5.
+                                   10    DelayedFlight         Num       8
+                                   11    delay_time_minutes    Num       8
+
+                                                 Data after conversion           09:42 Wednesday, December 2, 2026    11
+
+                                                               crs_                delay_
+                                   FL_                dep_     dep_    Delayed     time_
+  Obs    DISTANCE      FL_DATE     NUM    Weather     time     time     Flight    minutes    carrier    origin    dest
+
+   1        214      01JAN2004    2164       0        8:58     9:00       0           0         7          2        3
+   2        214      02JAN2004    4968       0       14:56    15:00       0           0         4          2        3
+   3        213      03JAN2004     746       0       15:05    14:55       1          10         3          2        2
+   4        214      03JAN2004    1764       0       18:29    18:30       0           0         3          2        3
+   5        213      03JAN2004    4752       0       16:00    15:30       1          30         4          2        2
+
+                                         Data after conversion reference table   09:42 Wednesday, December 2, 2026    12
+
+origin_no  origin
+-------------------------------
+        2  DCA
+                                      Fitting a Prediction Model for Flight Delay                                     13
+                                                                                 09:42 Wednesday, December 2, 2026
+
+
+Method: PLS
+Number of Observations Read: 59
+Number of Observations Used: 59
+
+Response Variable(s): DelayedFlight
+Predictor Variable(s): Weather carrier WEATHER*CARRIER
+
+
+Number of Extracted Factors: 3
+
+Percent Variation Accounted for by Partial Least Squares Factors
+
+  Number of          Model Effects       Dependent Variables
+  Extracted Factors  Current     Total   Current     Total
+                  1  100.0000  100.0000   0.4513    0.4513
+                  2   0.0000  100.0000   0.0000    0.4513
+                  3   0.0000  100.0000   0.0000    0.4513
+
+R-Square: 0.0045
+  R-Square for DelayedFlight: 0.0045
+
+Predicted DelayedFlight Summary:
+  N = 59
+  Mean = 0.3559
+  Min = 0.3109
+  Max = 0.4100
+
+Variable Importance for Projection (VIP)
+
+  Weather = 0.0000
+  carrier = 1.7321
+  WEATHER*CARRIER = 0.0000
+
